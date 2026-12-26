@@ -1,0 +1,91 @@
+/* Umora — shared styles: floating social wall + YouTube cards/player */
+
+/* ---------- Floating social wall (attached to the right edge) ---------- */
+.social-wall {
+  position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 150;
+  display: flex; flex-direction: column; align-items: flex-end;
+  background: var(--dark, #2F302C);
+  border: 1px solid #2F394A; border-right: 0; border-radius: 14px 0 0 14px;
+  overflow: hidden; box-shadow: -6px 8px 28px rgba(47,48,44,.35); cursor: auto;
+}
+.sw-follow {
+  width: 46px; padding: 18px 0; border: 0; cursor: pointer;
+  background: var(--sand, #E3D9C3); color: var(--dark, #2F302C);
+  writing-mode: vertical-rl; text-orientation: mixed;
+  font-family: 'Jost', sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase; white-space: nowrap;
+  transition: background .3s ease, letter-spacing .3s ease;
+}
+.sw-follow:hover { background: #fff; letter-spacing: 3.6px; }
+.sw-item {
+  display: flex; flex-direction: row-reverse; align-items: center; height: 46px; width: 46px; overflow: hidden;
+  color: var(--sand, #E3D9C3); text-decoration: none;
+  border-top: 1px solid #232A37;
+  transition: width .35s ease, background .3s ease, color .3s ease;
+}
+.sw-item i { flex: 0 0 46px; text-align: center; font-size: 18px; }
+.sw-item b {
+  font-family: 'Jost', sans-serif; font-weight: 500; font-size: 11px;
+  letter-spacing: 2px; text-transform: uppercase; white-space: nowrap;
+  padding-left: 20px; color: #fff; flex: 1; text-align: left;
+}
+.sw-item:hover, .social-wall.open .sw-item { width: 160px; }
+.sw-ig:hover { background: linear-gradient(45deg, #F09433, #DC2743 55%, #BC1888); color: #fff; }
+.sw-fb:hover { background: #697EA1; color: #fff; }
+.sw-wa:hover { background: #5F7499; color: #fff; }
+
+@media (max-width: 700px) {
+  /* collapsed by default: only a small "Follow" tab; tap to open the icons */
+  .social-wall {
+    top: auto; bottom: calc(88px + env(safe-area-inset-bottom)); right: 0; transform: none;
+    flex-direction: column-reverse; align-items: flex-end;
+    border-radius: 12px 0 0 12px;
+  }
+  .sw-follow { writing-mode: horizontal-tb; width: auto; height: 38px; padding: 0 14px; font-size: 9px; letter-spacing: 2px; }
+  .sw-item { display: none; flex-direction: row-reverse; width: 44px; height: 44px; border-top: 0; border-bottom: 1px solid #232A37; }
+  .social-wall.open .sw-item { display: flex; width: 44px; }
+  .sw-item i { flex-basis: 44px; font-size: 17px; }
+  .sw-item b { display: none; }
+  .sw-item:hover, .social-wall.open .sw-item:hover { width: 44px; }
+  .yt-meta { padding: 18px 18px 22px; }
+  .yt-meta h3 { font-size: 21px; }
+  .yt-modal { padding: 12px; }
+  .yt-close { top: 6px; right: 12px; }
+}
+
+/* ---------- YouTube cards ---------- */
+.yt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative; }
+.yt-card {
+  display: block; text-decoration: none; background: #1C222C; border: 1px solid #27303F;
+  overflow: hidden; animation: ytIn .8s ease both;
+  transition: transform .4s ease, border-color .3s ease, box-shadow .4s ease;
+}
+@keyframes ytIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.yt-card:hover { transform: translateY(-6px); border-color: var(--sand, #E3D9C3); box-shadow: 0 22px 44px rgba(0,0,0,.35); }
+.yt-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #2F302C; }
+.yt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s ease; }
+.yt-card:hover .yt-thumb img { transform: scale(1.07); }
+.yt-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(47,48,44,.6), transparent 60%); }
+.yt-play {
+  position: absolute; z-index: 2; left: 50%; top: 50%; width: 64px; height: 44px; margin: -22px 0 0 -32px;
+  border-radius: 12px; background: #FF0000; color: #fff; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4); transition: transform .3s ease;
+}
+.yt-card:hover .yt-play { transform: scale(1.12); }
+.yt-meta { padding: 22px 24px 26px; }
+.yt-meta span { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--sand, #E3D9C3); }
+.yt-meta h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; color: #fff; margin-top: 8px; line-height: 1.25; }
+@media (max-width: 1000px) { .yt-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px)  { .yt-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Video player modal ---------- */
+.yt-modal {
+  position: fixed; inset: 0; z-index: 400; background: rgba(10,12,16,.88); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center; padding: 20px; cursor: auto;
+}
+.yt-modal.open { display: flex; }
+.yt-frame { width: 100%; max-width: 980px; aspect-ratio: 16/9; background: #000; }
+.yt-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.yt-close { position: absolute; top: 14px; right: 22px; background: none; border: 0; color: #fff; font-size: 38px; line-height: 1; cursor: pointer; }
+.yt-close:hover { color: var(--sand, #E3D9C3); }

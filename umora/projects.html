@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Projects — Umora</title>
+<meta name="description" content="Kitchens, bedrooms, living rooms, dining spaces and more — interior design by Umora."/>
+<link rel="icon" type="image/png" href="logo.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="subpage.css"/>
+<link rel="stylesheet" href="site.css"/>
+<script src="site.js" defer></script>
+<script src="subpage.js" defer></script>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; }
+  .filter-btn { font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--olive);
+    background: transparent; border: 1px solid rgba(138,101,48,.35); padding: 10px 20px; cursor: pointer; }
+  .filter-btn:hover { background: rgba(138,101,48,.08); }
+  .filter-btn.active { background: var(--olive); color: #fff; border-color: var(--olive); }
+  .p-count { font-size: 13px; color: var(--mid); font-weight: 300; margin-bottom: 30px; }
+  .p-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .p-card { position: relative; overflow: hidden; aspect-ratio: 4/3.4; cursor: pointer; background: var(--beige); }
+  .p-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.4,0,.2,1); }
+  .p-card:hover img { transform: scale(1.07); }
+  .p-over { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px 28px;
+    background: linear-gradient(to top, rgba(47,48,44,.92) 0%, rgba(47,48,44,.5) 40%, transparent 70%); }
+  .p-tag { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--sand); margin-bottom: 8px; }
+  .p-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: #fff; line-height: 1.2; }
+  .p-desc { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,.72); font-weight: 300; margin-top: 8px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height .5s ease, opacity .5s ease; }
+  .p-card:hover .p-desc { max-height: 90px; opacity: 1; }
+  @media (hover: none) { .p-desc { max-height: none; opacity: 1; } }
+  .p-arrow { position: absolute; top: 20px; right: 20px; width: 42px; height: 42px; background: var(--sand); color: var(--dark); display: flex; align-items: center; justify-content: center; font-size: 13px; transform: rotate(-45deg) scale(0); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .p-card:hover .p-arrow { transform: none; }
+  .p-more { margin-top: 56px; padding: 40px; background: var(--cream); display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .p-more p { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; line-height: 1.25; }
+  .p-more p em { color: var(--olive); }
+  .p-more .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .p-more .btn-ghost { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--dark); border: 1px solid var(--dark); padding: 16px 30px; text-decoration: none; display: inline-flex; gap: 10px; align-items: center; }
+  .p-more .btn-ghost:hover { background: var(--dark); color: #fff; }
+
+  /* lightbox */
+  .lb { position: fixed; inset: 0; z-index: 400; background: rgba(10,12,16,.9); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 24px; cursor: auto; }
+  .lb.open { display: flex; }
+  .lb-box { max-width: 1000px; width: 100%; max-height: 92vh; display: grid; grid-template-columns: 1.5fr 1fr; background: var(--dark); border: 1px solid #2F394A; overflow: hidden; }
+  .lb-box img { width: 100%; height: 100%; object-fit: cover; min-height: 340px; max-height: 92vh; display: block; }
+  .lb-info { padding: 40px 34px; display: flex; flex-direction: column; justify-content: center; }
+  .lb-info .p-tag { margin-bottom: 12px; }
+  .lb-info h3 { font-size: 34px; font-weight: 300; color: #fff; line-height: 1.15; }
+  .lb-info p { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,.6); margin: 16px 0 28px; font-weight: 300; }
+  .lb-close { position: absolute; top: 14px; right: 22px; background: none; border: 0; color: #fff; font-size: 38px; cursor: pointer; line-height: 1; }
+  .lb-close:hover { color: var(--sand); }
+  @media (max-width: 1000px) { .p-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) {
+    .p-grid { grid-template-columns: 1fr; gap: 14px; }
+    .p-card { aspect-ratio: 4/3.2; }
+    .p-over { padding: 20px; }
+    .p-title { font-size: 23px; }
+    .filters { flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin: 0 -20px 14px; padding: 0 20px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-btn { flex: 0 0 auto; padding: 10px 16px; font-size: 10px; letter-spacing: 1.5px; }
+    .p-count { margin-bottom: 20px; }
+    .lb { padding: 0; align-items: flex-end; }
+    .lb-box { grid-template-columns: 1fr; overflow-y: auto; max-height: 94vh; max-height: 94dvh; }
+    .lb-box img { min-height: 200px; max-height: 260px; }
+    .lb-info { padding: 24px 20px 28px; }
+    .lb-info h3 { font-size: 28px; }
+    .lb-info .btn-primary { width: 100%; justify-content: center; }
+    .lb-close { top: 8px; right: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; background: rgba(47,48,44,.6); font-size: 28px; }
+    .p-more { padding: 28px 20px; margin-top: 36px; }
+    .p-more p { font-size: 24px; }
+    .p-more .btns { width: 100%; flex-direction: column; }
+    .p-more .btns a { justify-content: center; }
+  }
+</style>
+<link rel="stylesheet" href="theme.css"/>
+</head>
+<body data-page="projects">
+
+<div id="siteNav"></div>
+
+<header class="page-hero">
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800&q=70')"></div>
+  <div class="inner">
+    <div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; Projects</div>
+    <h1>All <em>Projects</em></h1>
+    <p>Kitchens, bedrooms, living rooms, dining spaces, pooja units and kids’ rooms — explore the spaces we design.</p>
+  </div>
+</header>
+
+<section id="allProjects">
+  <div class="filters" id="filters"></div>
+  <div class="p-count" id="pCount"></div>
+  <div class="p-grid" id="pGrid"></div>
+
+  <div class="p-more fade-up">
+    <p>Want to see <em>more of our work?</em></p>
+    <div class="btns">
+      <a class="btn-primary" href="https://www.instagram.com/umora.interiors/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Follow On Instagram</a>
+      <a class="btn-ghost" href="youtube.html"><i class="fa-solid fa-film"></i> Watch Reels</a>
+    </div>
+  </div>
+</section>
+
+<div id="siteFooter"></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <div class="lb-box">
+    <img id="lbImg" src="" alt=""/>
+    <div class="lb-info">
+      <div class="p-tag" id="lbTag"></div>
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+      <a class="btn-primary" id="lbWa" href="#" target="_blank" rel="noopener" style="align-self:flex-start"><i class="fa-brands fa-whatsapp"></i> Enquire About This</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Replace `img` with your own project photos (any image URL or a file in this folder, e.g. 'images/kitchen1.jpg').
+   Add or remove projects freely — filters are built automatically from `c`. */
+document.addEventListener('DOMContentLoaded', function () {
+  var U = 'https://images.unsplash.com/';
+  var FALLBACK = U + 'photo-1600210492486-724fe5c67fb0?w=900&q=80';
+  var P = [
+    { t: 'Premium Modular Kitchen',      c: 'Kitchen',     d: 'Clean lines, smart storage and premium finishes — efficient to cook in, beautiful to look at.', img: U + 'photo-1600585154340-be6161a56a0c?w=900&q=80' },
+    { t: 'Contemporary Island Kitchen',  c: 'Kitchen',     d: 'An open, social kitchen planned around the way the family cooks and gathers.',            img: U + 'photo-1556912172-45b7abe8b7e1?w=900&q=80' },
+    { t: 'Master Bedroom',               c: 'Bedroom',     d: 'A calm, layered retreat with soft textures, warm lighting and a statement headboard wall.', img: U + 'photo-1616594039964-ae9021a400a0?w=900&q=80' },
+    { t: 'Serene Guest Bedroom',         c: 'Bedroom',     d: 'Quiet tones and considered storage for a guest room that feels like a boutique stay.',      img: U + 'photo-1540518614846-7eded433c457?w=900&q=80' },
+    { t: 'Luxury Living Room',           c: 'Living Room', d: 'Comfortable seating, ambient lighting and refined detailing — the heart of the home.',      img: U + 'photo-1600210492493-0946911123ea?w=900&q=80' },
+    { t: 'Statement Living Space',       c: 'Living Room', d: 'A bold feature wall and layered décor for a living room that welcomes guests in style.',    img: U + 'photo-1586023492125-27b2c045efd7?w=900&q=80' },
+    { t: 'Dining Space',                 c: 'Dining',      d: 'An inviting dining area designed for everyday meals and festive family gatherings.',        img: U + 'photo-1615529328331-f8917597711f?w=900&q=80' },
+    { t: 'Family Dining Area',           c: 'Dining',      d: 'Warm materials and soft lighting that make long dinners feel effortless.',                  img: U + 'photo-1600566753376-12c8ab7fb75b?w=900&q=80' },
+    { t: 'Elegant Pooja Unit',           c: 'Pooja Unit',  d: 'A serene, beautifully detailed pooja corner that honours daily ritual.',                    img: U + 'photo-1618221195710-dd6b41faaea6?w=900&q=80' },
+    { t: 'Playful Kids Room',            c: 'Kids Room',   d: 'Bright, practical and personal — a room that grows with your child.',                       img: U + 'photo-1505691938895-1758d7feb511?w=900&q=80' },
+    { t: 'Elegant Modern Interior',      c: 'Full Home',   d: 'Functional planning and a considered palette come together seamlessly.',                    img: U + 'photo-1600566753376-12c8ab7fb75b?w=900&q=80' },
+    { t: 'Calm Neutral Apartment',       c: 'Full Home',   d: 'A complete apartment makeover in warm neutrals with clean, modern detailing.',               img: U + 'photo-1618221195710-dd6b41faaea6?w=900&q=80' }
+  ];
+
+  var S = window.NUE || {};
+  var waBase = 'https://wa.me/' + (S.whatsapp || '918445490666') + '?text=';
+  var grid = document.getElementById('pGrid'), filters = document.getElementById('filters'), count = document.getElementById('pCount');
+  var cats = ['All'];
+  P.forEach(function (p) { if (cats.indexOf(p.c) < 0) cats.push(p.c); });
+  var current = 'All';
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function render() {
+    var list = P.filter(function (p) { return current === 'All' || p.c === current; });
+    count.textContent = 'Showing ' + list.length + ' project' + (list.length === 1 ? '' : 's') + (current === 'All' ? '' : ' in ' + current);
+    grid.innerHTML = list.map(function (p) {
+      return '<div class="p-card fade-up" data-i="' + P.indexOf(p) + '" tabindex="0">' +
+        '<img src="' + esc(p.img) + '" alt="' + esc(p.t) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK + '\'"/>' +
+        '<div class="p-over"><div class="p-tag">' + esc(p.c) + '</div>' +
+        '<div class="p-title">' + esc(p.t) + '</div><p class="p-desc">' + esc(p.d) + '</p></div>' +
+        '<div class="p-arrow"><i class="fa-solid fa-expand"></i></div></div>';
+    }).join('');
+    window.observeFades && window.observeFades(grid);
+  }
+
+  filters.innerHTML = cats.map(function (c) { return '<button type="button" class="filter-btn' + (c === 'All' ? ' active' : '') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+  filters.addEventListener('click', function (e) {
+    var b = e.target.closest('.filter-btn'); if (!b) return;
+    current = b.getAttribute('data-c');
+    [].forEach.call(filters.children, function (x) { x.classList.toggle('active', x === b); });
+    render();
+  });
+
+  /* lightbox */
+  var lb = document.getElementById('lb');
+  function open(i) {
+    var p = P[i];
+    var img = document.getElementById('lbImg');
+    img.onerror = function () { img.onerror = null; img.src = FALLBACK; };
+    img.src = p.img; img.alt = p.t;
+    document.getElementById('lbTag').textContent = p.c;
+    document.getElementById('lbTitle').textContent = p.t;
+    document.getElementById('lbDesc').textContent = p.d;
+    document.getElementById('lbWa').href = waBase + encodeURIComponent('Hello Umora! I liked your "' + p.t + '" project and would like a free consultation.');
+    lb.classList.add('open'); document.body.style.overflow = 'hidden';
+  }
+  function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  grid.addEventListener('click', function (e) { var c = e.target.closest('.p-card'); if (c) open(+c.getAttribute('data-i')); });
+  grid.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var c = e.target.closest('.p-card'); if (c) open(+c.getAttribute('data-i')); } });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-close')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  render();
+});
+</script>
+</body>
+</html>

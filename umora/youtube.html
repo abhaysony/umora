@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Reels — Umora</title>
+<meta name="description" content="Watch Umora interior design reels and follow us on Instagram."/>
+<link rel="icon" type="image/png" href="logo.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="subpage.css"/>
+<link rel="stylesheet" href="site.css"/>
+<script src="site.js" defer></script>
+<script src="subpage.js" defer></script>
+<style>
+  #videos { background: var(--dark); position: relative; overflow: hidden; }
+  #videos::before { content: ''; position: absolute; right: -140px; top: -140px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(211,215,222,.14), transparent 70%); }
+  .channel-card { position: relative; display: flex; align-items: center; gap: 32px; flex-wrap: wrap; padding: 36px 40px; margin-bottom: 56px;
+    border: 1px solid #27303F; background: linear-gradient(120deg, #212834, #181D26); }
+  .channel-logo { width: 84px; height: 84px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(211,215,222,.55); overflow: hidden; flex: 0 0 84px; }
+  .channel-logo img { width: 100%; height: 100%; object-fit: contain; }
+  .channel-text { flex: 1; min-width: 240px; }
+  .channel-text h2 { font-size: 34px; font-weight: 400; color: #fff; }
+  .channel-text p { margin-top: 8px; font-size: 14px; line-height: 1.8; color: rgba(255,255,255,.55); font-weight: 300; max-width: 560px; }
+  .btn-yt { display: inline-flex; align-items: center; gap: 12px; background: #FF0000; color: #fff; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; padding: 17px 32px; text-decoration: none; font-weight: 500; }
+  .btn-yt:hover { background: #fff; color: #FF0000; }
+  .vid-head { position: relative; margin-bottom: 36px; }
+  .vid-head .section-label { color: var(--sand); }
+  .vid-head .section-title { color: #fff; }
+  .vid-head .section-title em { color: var(--sand); }
+  .follow-row { position: relative; margin-top: 56px; padding-top: 40px; border-top: 1px solid #27303F; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .follow-row p { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; color: #fff; }
+  .follow-row p em { color: var(--sand); }
+  .follow-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  @media (max-width: 900px) { .channel-card { padding: 28px 22px; } }
+  @media (max-width: 640px) {
+    .channel-card { flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px 20px; margin-bottom: 36px; }
+    .channel-text h2 { font-size: 28px; }
+    .btn-yt { width: 100%; justify-content: center; }
+    .follow-row { margin-top: 36px; padding-top: 28px; }
+    .follow-row p { font-size: 24px; }
+    .follow-btns { width: 100%; flex-direction: column; }
+    .follow-btns a { justify-content: center; }
+  }
+</style>
+<link rel="stylesheet" href="theme.css"/>
+</head>
+<body data-page="videos">
+
+<div id="siteNav"></div>
+
+<header class="page-hero">
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=70')"></div>
+  <div class="inner">
+    <div class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; Reels</div>
+    <h1>Watch &amp; <em>Follow</em></h1>
+    <p>Walkthroughs, design ideas and site updates — see interiors come to life on Instagram.</p>
+  </div>
+</header>
+
+<section id="videos">
+  <div class="channel-card fade-up">
+    <div class="channel-logo"><img src="logo.png" alt="Umora"/></div>
+    <div class="channel-text">
+      <h2>Umora</h2>
+      <p>Brighter homes, happier lives. Follow @umora.interiors for design ideas and project reels.</p>
+    </div>
+    <a class="btn-yt" id="chanBtn" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Follow</a>
+  </div>
+
+  <div class="vid-head">
+    <div class="section-label fade-up">Latest Reels</div>
+    <h2 class="section-title fade-up">Our Work, <em>On Screen</em></h2>
+  </div>
+  <div class="yt-grid" id="ytGrid"></div>
+
+  <div class="follow-row fade-up">
+    <p>Talk to <em>us</em></p>
+    <div class="follow-btns">
+      <a class="btn-primary" href="https://wa.me/918445490666" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+      <a class="btn-outline" href="tel:+918445490666"><i class="fa-solid fa-phone"></i> Call Us</a>
+      <a class="btn-outline" href="projects.html"><i class="fa-solid fa-images"></i> All Projects</a>
+    </div>
+  </div>
+</section>
+
+<div id="siteFooter"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var S = window.NUE || {};
+  document.getElementById('chanBtn').href = S.instagram;
+});
+</script>
+</body>
+</html>
